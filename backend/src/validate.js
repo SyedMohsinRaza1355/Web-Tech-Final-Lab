@@ -14,8 +14,9 @@ const rules = {
   amount(v) {
     const n = typeof v === 'number' || (typeof v === 'string' && v.trim()) ? Number(v) : NaN;
     if (!Number.isFinite(n) || n <= 0 || n > MAX_AMOUNT) return { error: 'amount must be a number greater than 0' };
-    if (Math.abs(n * 100 - Math.round(n * 100)) > 1e-4) return { error: 'amount can have at most 2 decimal places' };
-    return { value: Math.round(n * 100) / 100 };
+    // exact test: a float tolerance wrongly rejects large valid amounts
+    if (Math.round(n * 100) / 100 !== n) return { error: 'amount can have at most 2 decimal places' };
+    return { value: n };
   },
   category(v) {
     return CATEGORIES.includes(v) ? { value: v } : { error: `category must be one of: ${CATEGORIES.join(', ')}` };

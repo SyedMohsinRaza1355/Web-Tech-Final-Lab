@@ -12,6 +12,12 @@ test('validation accepts a good record and strips unknown fields', () => {
   assert.deepEqual(data, { title: 'Lunch', amount: 450.5, category: 'Food', date: '2026-12-20', type: 'Expense' });
 });
 
+test('every paisa value up to the column limit is accepted', () => {
+  for (let paisa = 999_999_999_999; paisa > 999_999_990_000; paisa -= 1) {
+    assert.ok(validateExpense({ ...good, amount: paisa / 100 }).data, String(paisa / 100));
+  }
+});
+
 test('validation rejects bad values', () => {
   const bad = {
     title: ['', '   ', 5, 'x'.repeat(101), 'a\0b'],
