@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Khaata API",
+    "name": "Khaata Live API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -18,7 +18,7 @@
       "name": "1 GET all (200)",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}/api/expenses",
+        "url": "https://khaata-api-five.vercel.app/api/expenses",
         "header": []
       },
       "event": [
@@ -37,7 +37,7 @@
       "name": "2 POST create (201)",
       "request": {
         "method": "POST",
-        "url": "{{baseUrl}}/api/expenses",
+        "url": "https://khaata-api-five.vercel.app/api/expenses",
         "header": [
           {
             "key": "Content-Type",
@@ -71,7 +71,7 @@
       "name": "3 GET one (200)",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}/api/expenses/{{id}}",
+        "url": "https://khaata-api-five.vercel.app/api/expenses/{{id}}",
         "header": []
       },
       "event": [
@@ -90,7 +90,7 @@
       "name": "4 PUT update (200)",
       "request": {
         "method": "PUT",
-        "url": "{{baseUrl}}/api/expenses/{{id}}",
+        "url": "https://khaata-api-five.vercel.app/api/expenses/{{id}}",
         "header": [
           {
             "key": "Content-Type",
@@ -123,7 +123,7 @@
       "name": "5 PATCH update (200)",
       "request": {
         "method": "PATCH",
-        "url": "{{baseUrl}}/api/expenses/{{id}}",
+        "url": "https://khaata-api-five.vercel.app/api/expenses/{{id}}",
         "header": [
           {
             "key": "Content-Type",
@@ -156,7 +156,7 @@
       "name": "6 DELETE (200)",
       "request": {
         "method": "DELETE",
-        "url": "{{baseUrl}}/api/expenses/{{id}}",
+        "url": "https://khaata-api-five.vercel.app/api/expenses/{{id}}",
         "header": []
       },
       "event": [
@@ -175,7 +175,7 @@
       "name": "7 POST invalid (400)",
       "request": {
         "method": "POST",
-        "url": "{{baseUrl}}/api/expenses",
+        "url": "https://khaata-api-five.vercel.app/api/expenses",
         "header": [
           {
             "key": "Content-Type",
@@ -208,7 +208,7 @@
       "name": "8 GET missing (404)",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}/api/expenses/{{id}}",
+        "url": "https://khaata-api-five.vercel.app/api/expenses/{{id}}",
         "header": []
       },
       "event": [
