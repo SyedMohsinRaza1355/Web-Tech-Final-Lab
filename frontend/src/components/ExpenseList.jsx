@@ -1,7 +1,7 @@
 import { formatDay } from '../format.js';
 import ExpenseItem from './ExpenseItem.jsx';
 
-export default function ExpenseList({ items, emptyText }) {
+export default function ExpenseList({ items, emptyText, onEdit, onDelete }) {
   if (!items.length) return <p className="notice">{emptyText}</p>;
 
   // items arrive newest first, so grouping keeps that order
@@ -11,7 +11,7 @@ export default function ExpenseList({ items, emptyText }) {
       <h3>{formatDay(date)}</h3>
       <ul>
         {rows.map((item) => (
-          <ExpenseItem key={item.id} item={item} />
+          <ExpenseItem key={item.id} item={item} onEdit={onEdit} onDelete={onDelete} />
         ))}
       </ul>
     </section>
