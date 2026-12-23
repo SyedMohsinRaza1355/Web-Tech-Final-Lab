@@ -31,7 +31,7 @@ export function createApp(store, { origins = [] } = {}) {
   }));
   app.use(express.json({ limit: '10kb' }));
 
-  app.get(['/', '/api/health'], (req, res) => res.json({ message: 'Khaata API is running' }));
+  app.get(['/', '/api/health'], (req, res) => res.json({ message: 'Mera Wallet API is running' }));
   app.use('/api/expenses', expenseRoutes(store));
   app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
 

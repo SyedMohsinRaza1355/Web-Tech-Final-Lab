@@ -1,6 +1,6 @@
 // 'system' follows the device; the choice is remembered on this browser
 const dark = window.matchMedia('(prefers-color-scheme: dark)');
-const KEY = 'khaata-theme';
+const KEY = 'mera-wallet-theme';
 
 export const storedTheme = () => localStorage.getItem(KEY) || 'system';
 

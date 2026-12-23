@@ -20,7 +20,7 @@ const fields = ({ title, amount, category, date, type }) => ({ title, amount, ca
 // Filters survive a refresh without putting search text or amounts in the page address
 function storedFilters() {
   try {
-    return { ...NO_FILTERS, ...JSON.parse(sessionStorage.getItem('khaata-filters')) };
+    return { ...NO_FILTERS, ...JSON.parse(sessionStorage.getItem('mera-wallet-filters')) };
   } catch {
     return NO_FILTERS;
   }
@@ -92,7 +92,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    sessionStorage.setItem('khaata-filters', JSON.stringify(filters));
+    sessionStorage.setItem('mera-wallet-filters', JSON.stringify(filters));
     setLimit(PAGE);
   }, [filters, period]);
 
@@ -198,8 +198,8 @@ export default function App() {
               {items.length > 0 && (
                 <p className="export">
                   Export all entries:
-                  <button className="link" onClick={() => download(`khaata-${today()}.csv`, 'text/csv', toCsv(items))}>CSV</button>
-                  <button className="link" onClick={() => download(`khaata-${today()}.json`, 'application/json', JSON.stringify(items, null, 2))}>JSON</button>
+                  <button className="link" onClick={() => download(`mera-wallet-${today()}.csv`, 'text/csv', toCsv(items))}>CSV</button>
+                  <button className="link" onClick={() => download(`mera-wallet-${today()}.json`, 'application/json', JSON.stringify(items, null, 2))}>JSON</button>
                 </p>
               )}
             </>
