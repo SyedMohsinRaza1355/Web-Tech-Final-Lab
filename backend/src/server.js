@@ -38,7 +38,8 @@ export function createApp(store, { origins = [] } = {}) {
   app.use((error, req, res, next) => {
     // body-parser errors carry a 4xx status; everything else is ours
     const status = error.status >= 400 && error.status < 500 ? error.status : 500;
-    if (status === 500) console.error(error);
+    // code and message only: database error details can contain the row's amounts and titles
+    if (status === 500) console.error(error.code ?? '', error.message);
     const message =
       error.type === 'entity.parse.failed' ? 'Request body is not valid JSON'
       : status === 500 ? 'Something went wrong on the server'

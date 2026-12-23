@@ -87,3 +87,28 @@ test('HTTP status codes', async (t) => {
   assert.equal(crash.status, 500);
   assert.doesNotMatch(crash.body.message, /secret/);
 });
+
+test('a retried create with the same id stores one entry', async (t) => {
+  const rows = new Map();
+  const store = {
+    create: async (row) => {
+      if (rows.has(row.id)) throw Object.assign(new Error('duplicate key'), { code: '23505' });
+      rows.set(row.id, row);
+      return row;
+    },
+    update: async (id, row) => (rows.set(id, { id, ...row }), rows.get(id)),
+  };
+  const server = createApp(store).listen(0);
+  t.after(() => server.close());
+  const post = (body) =>
+    fetch(`http://localhost:${server.address().port}/api/expenses`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
+  assert.equal((await post({ ...good, id: ID })).status, 201);
+  assert.equal((await post({ ...good, id: ID })).status, 200);
+  assert.equal(rows.size, 1);
+  assert.equal((await post({ ...good, id: 'not-a-uuid' })).status, 400);
+});

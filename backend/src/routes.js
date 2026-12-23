@@ -32,7 +32,16 @@ export function expenseRoutes(store) {
   router.post('/', handle(async (req, res) => {
     const { data, errors } = validateExpense(req.body);
     if (errors) return invalid(res, errors);
-    const row = await store.create(data);
+    // Optional client key: the app reuses it on retry, so one entry is never stored twice
+    const { id } = req.body;
+    if (id !== undefined && !(typeof id === 'string' && UUID.test(id))) return invalid(res, { id: 'id must be a UUID' });
+    let row;
+    try {
+      row = await store.create(id ? { id, ...data } : data);
+    } catch (error) {
+      if (!id || error.code !== '23505') throw error; // 23505 = the key is already stored
+      return res.json(await store.update(id, data));
+    }
     return res.status(201).location(`/api/expenses/${row.id}`).json(row);
   }));
 
