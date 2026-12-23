@@ -73,8 +73,8 @@ doc.add_page_break()
 H1("1. Overview")
 P("Khaata records a person's income and expenses. Each entry has a title, amount, category "
   "(Food, Travel, Bills, Other), date and type (Income or Expense). Entries can be added, edited, "
-  "deleted, searched and filtered by category. Summary cards show total income, total expense and "
-  "the balance. Data is stored in a cloud PostgreSQL database.")
+  "deleted (with Undo), searched and filtered by category, type, date and amount. Summary cards show total income, total expense and "
+  "the balance, for a month or for all time. Data is stored in a cloud PostgreSQL database.")
 P("Why this stack:")
 B("React with Vite: small fast builds, and the UI splits cleanly into components.")
 B("Node.js + Express: one language across frontend and backend, and a small separate REST API.")
@@ -103,6 +103,7 @@ table([["Method", "URL", "Request body", "Success", "Errors"],
        ["PUT", "/api/expenses/:id", BODY, "200", "400, 404, 500"],
        ["PATCH", "/api/expenses/:id", "any of those fields", "200", "400, 404, 500"],
        ["DELETE", "/api/expenses/:id", "none", "200", "404, 500"]], [0.8, 1.8, 2.0, 0.7, 1.0])
+P('POST may include an id (UUID). Sending the same id again returns 200 and keeps one entry, so a retry cannot create a duplicate.')
 P('All responses are JSON, for example { "message": "Expense not found" }. Bad JSON returns 400, a body over 10 KB returns 413, and more than 300 requests a minute returns 429.')
 for name, cap in [("30-api-get-all", "GET all, 200 OK"), ("31-api-post-201", "POST create, 201 Created"), ("32-api-get-one", "GET one, 200 OK"),
                   ("33-api-put", "PUT update, 200 OK"), ("34-api-patch", "PATCH update, 200 OK"), ("35-api-delete", "DELETE, 200 OK"),
@@ -112,15 +113,19 @@ for name, cap in [("30-api-get-all", "GET all, 200 OK"), ("31-api-post-201", "PO
 H1("5. Features")
 for title, name, text, width in [
     ("List", "01-list", "Shows every entry, grouped by date, newest first. App.jsx loads them with GET /api/expenses and ExpenseList / ExpenseItem draw them.", 6.0),
-    ("Add", "02-add", "ExpenseForm collects the five fields and sends POST /api/expenses. The new entry and the totals appear without a page reload.", 6.0),
+    ("Add", "02-add", "ExpenseForm collects the five fields and sends POST /api/expenses. The amount accepts sums such as 450+120. The new entry and totals appear without a reload, with a Saved message and Undo.", 6.0),
     ("Validation", "03-validation", "Empty or invalid fields get a message under the field before anything is sent (ExpenseForm, validate.js). The backend checks the same rules again and returns 400.", 6.0),
-    ("Edit", "04-edit", "Edit fills the same ExpenseForm with the entry. Save changes sends PUT /api/expenses/:id.", 6.0),
-    ("Delete", "05-delete", "Delete opens ConfirmDialog first. Confirming sends DELETE /api/expenses/:id and removes the row.", 6.0),
-    ("Search and filter", "06-filter", "FilterBar filters by category and searches titles instantly in the browser, over the data from GET /api/expenses. The line under it shows the filtered income and expense.", 6.0),
+    ("Edit", "04-edit", "Edit opens the same ExpenseForm in a dialog, so a half-typed new entry is not lost. Save changes sends PUT /api/expenses/:id.", 6.0),
+    ("Delete", "05-delete", "Delete opens ConfirmDialog first. Confirming sends DELETE /api/expenses/:id. Undo stores the entry again under the same id.", 6.0),
+    ("Search and filter", "06-filter", "FilterBar filters by category, type, date range, amount range and title in the browser, over the data from GET /api/expenses. Active filters show as removable chips.", 6.0),
     ("Special feature: summary cards", "07-summary-cards", "SummaryCards shows Total Income, Total Expense and Balance, calculated in whole paisa (summary.js) so there are no rounding errors.", 6.4),
-    ("Loading state", "08-loading", "A Loading message shows while GET /api/expenses is in progress (App.jsx).", 6.0),
+    ("Loading state", "08-loading", "Grey blocks show in place of the entries while GET /api/expenses is in progress (App.jsx).", 6.0),
     ("Error state", "09-error", "If the API cannot be reached, a clear message and a Try again button appear (api.js, App.jsx).", 6.0),
-    ("Responsive layout", "10-mobile", "The same page on a 375 px phone screen, with no sideways scrolling.", 1.15)]:
+    ("Responsive layout", "10-mobile", "The same page on a 375 px phone screen, with no sideways scrolling and the first entry on the first screen.", 1.8),
+    ("Phone add sheet", "16-mobile-add", "On a phone, the Add entry button opens the form in a sheet (Modal.jsx).", 1.8),
+    ("Month view", "13-period", "PeriodBar switches between months and all time. Income and expense follow it; the balance stays all-time.", 6.0),
+    ("Dark theme", "14-dark", "Light, dark or the device setting, remembered on the browser (theme.js).", 6.0),
+    ("Export", "15-export", "All entries download as CSV or JSON from the foot of the list (ledger.js).", 6.0)]:
     H2(title); P(text); shot(name, title, width)
 
 H1("6. Deployment")
@@ -131,7 +136,10 @@ shot("12-live-url-bar", "Live app in the browser with the URL bar", 5.8)
 
 H1("7. Git")
 P("Each feature was built on its own branch, committed, merged into main and pushed.")
-shot("23-git-log", "git log --oneline", 6.2)
+shot("23-git-log", "git log --oneline (taken after the first round of features)", 6.2)
+P("Full git log --oneline at the time this document was built:")
+log = subprocess.run(["git", "-C", str(DOCS.parent), "log", "--oneline"], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+P().add_run(log).font.size = Pt(8)
 shot("20-github", "GitHub repository page", 6.0)
 
 H1("8. AI usage")
@@ -142,8 +150,9 @@ for q in ['"go through the document thorougly and choose personal expense managm
           '"approch the UX UI as a elite Graphics designer ... keep things orignal"',
           '"do the best the cleanest work possible for the backend make sure there are no loop holes"']:
     B(q)
-P("What I decided or did myself: chose the app idea and roll details, signed in to Supabase and approved the database changes.")
-todo("[ Add here anything you changed or fixed yourself in the code. ]")
+B('"I will give you a SRS for features and UI ... improve the webapp according to that SRS"')
+P("What I decided or did myself: chose the app, signed in to Supabase, approved the database changes, took the dashboard screenshots, "
+  "and supplied the improvement requirements (SRS.md in the repository). Claude Code wrote the code for them; CHANGELOG.md records what was built and what was not.")
 
 H1("9. Challenges and how they were solved")
 table([["Problem", "Solution"],
@@ -152,7 +161,10 @@ table([["Problem", "Solution"],
        ["A rounding tolerance could reject valid very large amounts.", "Replaced it with an exact two-decimal comparison and added a test."],
        ["Saving slowly could close a different entry's edit form.", "Only close the form if it still belongs to the saved entry."],
        ["Postman sent requests to localhost:3000 because of an old environment variable.", "Used the full live URL in the collection."],
-       ["The total expense wrapped onto two lines at medium screen widths.", "Smaller responsive font and a non-breaking space after Rs."]], [3.1, 3.2])
+       ["The total expense wrapped onto two lines at medium screen widths.", "Smaller responsive font and a non-breaking space after Rs."],
+       ["A retry after a timeout could save the same entry twice.", "The form sends one id per entry, and the API treats a repeat as the same entry."],
+       ["The add form and the edit dialog shared field ids, so labels pointed at the wrong box.", "Each form now prefixes its ids (React useId). A browser test found it."],
+       ["On a phone the first entry started below the screen.", "Moved adding into a sheet and tightened the cards and filters."]], [3.1, 3.2])
 P("Known limits: there is no login, so anyone with the link can edit the data. The rate limit is counted per server instance.")
 
 H1("10. How to run")
