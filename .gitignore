@@ -11,3 +11,6 @@ dist/
 *Creds*
 supabase/.temp/
 .playwright-mcp/
+# the submission document is handed in separately
+docs/*.docx
+docs/*.pdf
