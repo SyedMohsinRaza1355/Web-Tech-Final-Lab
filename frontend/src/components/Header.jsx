@@ -7,7 +7,7 @@ export default function Header() {
     <header className="header">
       <h1>
         <img src="/favicon.svg" alt="" width="36" height="36" />
-        Khaata
+        Mera Wallet
       </h1>
       <p>Your personal income and expense ledger</p>
       <select

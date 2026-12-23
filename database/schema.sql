@@ -1,4 +1,4 @@
--- Khaata: one row per income or expense entry.
+-- Mera Wallet: one row per income or expense entry.
 create table if not exists public.expenses (
   id         uuid          primary key default gen_random_uuid(),
   title      text          not null check (char_length(btrim(title)) between 1 and 100),

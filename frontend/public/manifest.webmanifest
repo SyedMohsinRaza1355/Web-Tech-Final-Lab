@@ -1,6 +1,6 @@
 {
-  "name": "Khaata, personal expense tracker",
-  "short_name": "Khaata",
+  "name": "Mera Wallet, personal expense tracker",
+  "short_name": "Mera Wallet",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#e8eeec",
