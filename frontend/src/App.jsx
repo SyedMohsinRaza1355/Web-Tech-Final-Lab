@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { api } from './api.js';
 import Header from './components/Header.jsx';
 import ExpenseList from './components/ExpenseList.jsx';
+import ExpenseForm from './components/ExpenseForm.jsx';
+import { byNewest } from './format.js';
 
 export default function App() {
   const [items, setItems] = useState([]);
@@ -24,10 +26,16 @@ export default function App() {
     load();
   }, []);
 
+  async function save(values) {
+    const created = await api.create(values);
+    setItems((list) => [...list, created].sort(byNewest));
+  }
+
   return (
     <div className="page">
       <Header />
       <main className="workspace">
+        <ExpenseForm onSave={save} />
         <section className="ledger" aria-labelledby="ledger-title">
           <h2 id="ledger-title">Entries</h2>
           {loading ? (

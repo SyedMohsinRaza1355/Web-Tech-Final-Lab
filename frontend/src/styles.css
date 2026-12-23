@@ -48,3 +48,23 @@ h2 { font-size: 1.35rem; }
 .button { font: inherit; font-weight: 700; min-height: 44px; padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--sheet); color: var(--ink); cursor: pointer; }
 .button:hover { background: var(--paper); }
 .button:disabled { opacity: 0.6; cursor: wait; }
+
+.voucher { background: var(--sheet); border-radius: 18px; padding: 22px; display: grid; gap: 14px; }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-size: 0.875rem; font-weight: 700; }
+input, select { font: inherit; color: inherit; width: 100%; min-width: 0; min-height: 44px; padding: 0 12px; border: 1.5px solid #9fb0ae; border-radius: 8px; background: var(--sheet); }
+[aria-invalid='true'] { border-color: var(--out); background: #fdf3f4; }
+.field-error { color: var(--out); font-size: 0.875rem; }
+.switch { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 4px; border: 0; border-radius: 10px; background: var(--paper); }
+.switch label { position: relative; }
+.switch input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.switch span { display: grid; place-items: center; min-height: 38px; border-radius: 7px; font-weight: 700; color: var(--muted); pointer-events: none; }
+.switch input:checked + span { background: var(--ink); color: #fff; }
+.switch input:focus-visible + span { outline: 3px solid var(--marigold); outline-offset: 1px; }
+.button-primary { background: var(--marigold); border-color: var(--marigold); }
+.button-primary:hover { background: #ffc559; }
+
+@media (min-width: 860px) {
+  .workspace { grid-template-columns: 340px minmax(0, 1fr); }
+  .voucher { position: sticky; top: 20px; }
+}
