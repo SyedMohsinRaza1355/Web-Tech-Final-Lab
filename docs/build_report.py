@@ -136,7 +136,7 @@ shot("12-live-url-bar", "Live app in the browser with the URL bar", 5.8)
 
 H1("7. Git")
 P("Each feature was built on its own branch, committed, merged into main and pushed.")
-shot("23-git-log", "git log --oneline (taken after the first round of features)", 6.2)
+shot("23-git-log", "git log --oneline (the feature commits of the first round)", 6.2)
 P("Full git log --oneline at the time this document was built:")
 log = subprocess.run(["git", "-C", str(DOCS.parent), "log", "--oneline"], capture_output=True, text=True, encoding="utf-8", check=True).stdout
 P().add_run(log).font.size = Pt(8)
