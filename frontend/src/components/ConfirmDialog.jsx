@@ -1,17 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { formatMoney } from '../format.js';
+import Modal from './Modal.jsx';
 
-// Native <dialog> gives focus trapping and Escape for free
 export default function ConfirmDialog({ item, onConfirm, onClose }) {
-  const ref = useRef(null);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState('');
-
-  useEffect(() => {
-    const dialog = ref.current;
-    dialog.showModal();
-    return () => dialog.close();
-  }, []);
 
   async function confirm() {
     setBusy(true);
@@ -25,26 +18,18 @@ export default function ConfirmDialog({ item, onConfirm, onClose }) {
   }
 
   return (
-    <dialog
-      ref={ref}
-      className="dialog"
-      aria-labelledby="confirm-title"
-      onCancel={(e) => {
-        e.preventDefault();
-        if (!busy) onClose();
-      }}
-    >
-      <h2 id="confirm-title">Delete this entry?</h2>
+    <Modal label="Delete this entry?" onClose={() => !busy && onClose()}>
+      <h2>Delete this entry?</h2>
       <p>
-        <strong>{item.title}</strong> ({formatMoney(item.amount)}) will be removed for good.
+        <strong>{item.title}</strong> ({formatMoney(item.amount)}) will be deleted. You can undo it for a few seconds afterwards.
       </p>
       {failure && <p className="field-error" role="alert">{failure}</p>}
       <div className="dialog-actions">
-        <button className="button" onClick={onClose} disabled={busy} autoFocus>Keep it</button>
+        <button className="button" onClick={onClose} disabled={busy} data-autofocus>Keep it</button>
         <button className="button button-danger" onClick={confirm} disabled={busy}>
           {busy ? 'Deleting…' : 'Delete'}
         </button>
       </div>
-    </dialog>
+    </Modal>
   );
 }

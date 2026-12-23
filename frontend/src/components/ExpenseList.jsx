@@ -1,4 +1,5 @@
-import { formatDay } from '../format.js';
+import { formatDay, formatMoney } from '../format.js';
+import { summarize } from '../summary.js';
 import ExpenseItem from './ExpenseItem.jsx';
 
 export default function ExpenseList({ items, emptyText, onEdit, onDelete }) {
@@ -8,7 +9,10 @@ export default function ExpenseList({ items, emptyText, onEdit, onDelete }) {
   const days = Map.groupBy ? Map.groupBy(items, (item) => item.date) : groupByDate(items);
   return [...days].map(([date, rows]) => (
     <section key={date} className="day">
-      <h3>{formatDay(date)}</h3>
+      <h3>
+        {formatDay(date)}
+        <span>{dayTotal(rows)}</span>
+      </h3>
       <ul>
         {rows.map((item) => (
           <ExpenseItem key={item.id} item={item} onEdit={onEdit} onDelete={onDelete} />
@@ -16,6 +20,11 @@ export default function ExpenseList({ items, emptyText, onEdit, onDelete }) {
       </ul>
     </section>
   ));
+}
+
+function dayTotal(rows) {
+  const { income, expense } = summarize(rows);
+  return [expense && `${formatMoney(expense)} out`, income && `${formatMoney(income)} in`].filter(Boolean).join(', ');
 }
 
 // Map.groupBy is missing in browsers older than 2024
