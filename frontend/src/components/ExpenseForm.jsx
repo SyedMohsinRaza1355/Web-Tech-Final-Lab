@@ -1,14 +1,26 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CATEGORIES, TYPES, validate } from '../validate.js';
 import { today } from '../format.js';
 
 const blank = () => ({ title: '', amount: '', category: '', date: today(), type: 'Expense' });
 
-export default function ExpenseForm({ onSave }) {
-  const [values, setValues] = useState(blank);
+// The same form adds and edits. App gives it a new key per record, so state starts pre-filled.
+export default function ExpenseForm({ editing, onSave, onCancel }) {
+  const [values, setValues] = useState(() =>
+    editing
+      ? { title: editing.title, amount: String(editing.amount), category: editing.category, date: editing.date, type: editing.type }
+      : blank(),
+  );
+  const formRef = useRef(null);
   const [errors, setErrors] = useState({});
   const [failure, setFailure] = useState('');
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!editing) return;
+    formRef.current.scrollIntoView({ block: 'nearest' });
+    formRef.current.elements.title.focus({ preventScroll: true });
+  }, [editing]);
 
   const set = (e) => {
     setValues((v) => ({ ...v, [e.target.name]: e.target.value }));
@@ -52,8 +64,8 @@ export default function ExpenseForm({ onSave }) {
   );
 
   return (
-    <form className="voucher" onSubmit={submit} noValidate aria-labelledby="form-title">
-      <h2 id="form-title">Add an entry</h2>
+    <form className="voucher" ref={formRef} onSubmit={submit} noValidate aria-labelledby="form-title">
+      <h2 id="form-title">{editing ? 'Edit entry' : 'Add an entry'}</h2>
       <fieldset className="switch">
         <legend className="sr-only">Type</legend>
         {TYPES.map((type) => (
@@ -73,7 +85,10 @@ export default function ExpenseForm({ onSave }) {
       ))}
       {field('date', 'Date', (p) => <input {...p} type="date" min="1970-01-01" max="2100-12-31" />)}
       {failure && <p className="field-error" role="alert">{failure}</p>}
-      <button className="button button-primary" disabled={saving}>{saving ? 'Saving…' : 'Add entry'}</button>
+      <button className="button button-primary" disabled={saving}>
+        {saving ? 'Saving…' : editing ? 'Save changes' : 'Add entry'}
+      </button>
+      {editing && <button type="button" className="button" onClick={onCancel}>Cancel</button>}
     </form>
   );
 }

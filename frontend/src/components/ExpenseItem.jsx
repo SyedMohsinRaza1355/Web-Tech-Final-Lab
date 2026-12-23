@@ -1,6 +1,6 @@
 import { formatMoney } from '../format.js';
 
-export default function ExpenseItem({ item }) {
+export default function ExpenseItem({ item, onEdit, onDelete }) {
   const income = item.type === 'Income';
   return (
     <li className="entry">
@@ -13,6 +13,10 @@ export default function ExpenseItem({ item }) {
         <span className="sr-only">{item.type}: </span>
         {income ? '+' : '−'} {formatMoney(item.amount)}
       </p>
+      <div className="entry-actions">
+        <button className="link" onClick={() => onEdit(item)} aria-label={`Edit ${item.title}`}>Edit</button>
+        <button className="link link-danger" onClick={() => onDelete(item)} aria-label={`Delete ${item.title}`}>Delete</button>
+      </div>
     </li>
   );
 }
