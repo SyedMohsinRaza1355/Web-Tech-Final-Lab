@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from './api.js';
 import Header from './components/Header.jsx';
+import SummaryCards from './components/SummaryCards.jsx';
 import ExpenseList from './components/ExpenseList.jsx';
 import ExpenseForm from './components/ExpenseForm.jsx';
 import ConfirmDialog from './components/ConfirmDialog.jsx';
@@ -50,6 +51,7 @@ export default function App() {
   return (
     <div className="page">
       <Header />
+      <SummaryCards items={items} ready={!loading && !error} />
       <main className="workspace">
         <ExpenseForm key={editing?.id ?? 'new'} editing={editing} onSave={save} onCancel={() => setEditing(null)} />
         <section className="ledger" aria-labelledby="ledger-title">
