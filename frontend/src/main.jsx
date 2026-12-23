@@ -4,6 +4,9 @@ import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/figtree';
 import './styles.css';
 import App from './App.jsx';
+import { applyTheme } from './theme.js';
+
+applyTheme();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
