@@ -183,3 +183,28 @@ input, select { font: inherit; color: inherit; width: 100%; min-width: 0; min-he
 .skeleton i { display: block; height: 56px; border-radius: 10px; background: var(--line); animation: pulse 1.2s ease-in-out infinite alternate; }
 @keyframes pulse { to { opacity: 0.45; } }
 .offline { margin-bottom: 12px; padding: 10px 14px; border: 1.5px solid var(--out); border-radius: 10px; color: var(--out); font-weight: 600; }
+
+/* Phones: keep the first entries on the first screen */
+@media (max-width: 599px) {
+  .page { padding-top: 14px; }
+  .header { flex-wrap: nowrap; margin-bottom: 10px; }
+  .header h1 { font-size: 1.5rem; }
+  .header p { display: none; }
+  .period { flex-wrap: nowrap; gap: 6px; margin-bottom: 8px; }
+  .period strong { flex: 1; min-width: 0; font-size: 1rem; }
+  .period .button { padding: 0 12px; }
+  .summary { gap: 8px; margin-bottom: 10px; }
+  .card { padding: 10px 14px; }
+  .card-balance { padding: 14px 18px; }
+  .card .figure { margin: 2px 0 0; }
+  .card-balance .figure { font-size: 1.9rem; }
+  .card-in .figure, .card-out .figure { font-size: clamp(0.95rem, 4.4vw, 1.3rem); }
+  .card-balance p:last-child { font-size: 0.875rem; }
+  .ledger { padding: 12px 14px; }
+  .filters { margin-top: 8px; gap: 8px; }
+  .filters .chips { flex-wrap: nowrap; overflow-x: auto; gap: 4px; padding: 3px; }
+  .filters .chip { flex: 1 0 auto; padding: 0 7px; font-size: 0.85rem; }
+  .more { margin-top: 4px; }
+  .count { margin-top: 4px; }
+  .day h3 { margin-top: 10px; }
+}
