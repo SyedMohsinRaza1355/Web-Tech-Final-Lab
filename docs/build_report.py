@@ -61,7 +61,7 @@ P = doc.add_paragraph
 B = lambda t: doc.add_paragraph(t, style="List Bullet")
 
 # ---- cover
-doc.add_heading("Mera Wallet: Personal Expense Tracker", 0).alignment = WD_ALIGN_PARAGRAPH.CENTER
+doc.add_heading("Khaata: Personal Expense Tracker", 0).alignment = WD_ALIGN_PARAGRAPH.CENTER
 P("Web Technologies Lab, Final Term Fall 2026").alignment = WD_ALIGN_PARAGRAPH.CENTER
 table([["Name", "Syed Mohsin Raza"], ["Roll No", "023"], ["Section", "1st Semester, Fall 2026"],
        ["Chosen option", "C: Personal Expense Tracker"],
@@ -71,7 +71,7 @@ for label, url in (("Live App URL: ", APP), ("Live API URL: ", API), ("GitHub re
 doc.add_page_break()
 
 H1("1. Overview")
-P("Mera Wallet records a person's income and expenses. Each entry has a title, amount, category "
+P("Khaata records a person's income and expenses. Each entry has a title, amount, category "
   "(Food, Travel, Bills, Other), date and type (Income or Expense). Entries can be added, edited, "
   "deleted (with Undo), searched and filtered by category, type, date and amount. Summary cards show total income, total expense and "
   "the balance, for a month or for all time. Data is stored in a cloud PostgreSQL database.")
@@ -145,7 +145,7 @@ shot("20-github", "GitHub repository page", 6.0)
 H1("8. AI usage")
 P("Tool used: Claude Code (Anthropic, Claude Sonnet 5.6). It wrote the code, tests, database script and this document from my instructions, and ran the deployment.")
 P("Example prompts (excerpts from my main prompt):")
-for q in ['"go through the document thorougly and choose personal expense managment system to build"',
+for q in ['"go through the document thorougly and choose personal expense managment system to build"',
           '"approch the UX UI as a elite Graphics designer ... keep things orignal"',
           '"do the best the cleanest work possible for the backend make sure there are no loop holes"']:
     B(q)
