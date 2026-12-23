@@ -8,6 +8,17 @@ Full-stack CRUD app to record income and expenses, with total income, total expe
 | Live API | https://khaata-api-five.vercel.app/api/expenses |
 | Stack | React (Vite), Node.js + Express, Supabase (PostgreSQL), Vercel |
 
+## Features
+
+- Add, edit and delete entries, with validation, a delete confirmation and Undo
+- Month or all-time view; filters by category, type, date, amount and title
+- Light, dark and system themes; phone add sheet; installable
+- Export to CSV or JSON
+
+Improvement requirements: [SRS.md](SRS.md). What was built from them, and what was not: [CHANGELOG.md](CHANGELOG.md).
+
+**No sign-in yet:** anyone with the link can read and change the data.
+
 ## Project structure
 
 ```
@@ -49,6 +60,8 @@ Needs Node.js 22 or newer and a free Supabase project.
 | DELETE | /api/expenses/:id | 200 | 404, 500 |
 
 Body: `{ "title": "Bus pass", "amount": 1800, "category": "Travel", "date": "2026-12-02", "type": "Expense" }`
+
+POST may also send an `id` (UUID). Sending the same id again updates that entry and returns 200, so a retry never stores it twice.
 
 `category` is Food, Travel, Bills or Other. `type` is Income or Expense.
 
