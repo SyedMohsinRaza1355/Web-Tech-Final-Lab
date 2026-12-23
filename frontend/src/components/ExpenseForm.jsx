@@ -2,7 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import { CATEGORIES, TYPES, parseAmount, validate } from '../validate.js';
 import { formatMoney, today } from '../format.js';
 
-const DRAFT = 'mera-wallet-draft';
+const DRAFT = 'khaata-draft';
 // id is the entry's unique key: made when the form opens and reused on every retry
 const blank = () => ({ id: crypto.randomUUID(), title: '', amount: '', category: '', date: '', type: 'Expense' });
 

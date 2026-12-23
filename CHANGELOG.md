@@ -32,7 +32,3 @@ No live entry was added, edited or deleted during this work.
 - KH-8: separate income categories would break the lab's four categories (Food, Travel, Bills, Other).
 - Optional title: the lab marks title validation, so the title stays required.
 - KH-14 and releases 1C, 1D, 1.5, 2 and 3: bills, budgets, safe to spend, accounts, import, udhaar, reports.
-
-## 23 December 2026: renamed
-
-The app is now **Mera Wallet** (name, icon, API message, export file names). The web addresses are unchanged. SRS.md keeps the name it was written with.

@@ -1,4 +1,4 @@
-# Mera Wallet - Personal Expense Tracker
+# Khaata - Personal Expense Tracker
 
 Full-stack CRUD app to record income and expenses, with total income, total expense and balance.
 
