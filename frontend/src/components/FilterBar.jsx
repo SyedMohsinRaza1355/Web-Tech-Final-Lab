@@ -40,7 +40,7 @@ export default function FilterBar({ filters, onChange }) {
           <div className="field">
             <label htmlFor="f-type">Type</label>
             <select id="f-type" value={filters.type} onChange={(e) => set('type', e.target.value)}>
-              <option value="All">Income and expense</option>
+              <option value="All">Any type</option>
               {TYPES.map((t) => <option key={t}>{t}</option>)}
             </select>
           </div>
