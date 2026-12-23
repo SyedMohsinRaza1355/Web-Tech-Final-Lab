@@ -37,7 +37,8 @@ export default function App() {
   async function save(values) {
     const saved = editing ? await api.update(editing.id, values) : await api.create(values);
     setItems((list) => [...list.filter((i) => i.id !== saved.id), saved].sort(byNewest));
-    setEditing(null);
+    // only close the form if the user has not moved on to another entry meanwhile
+    setEditing((current) => (current?.id === saved.id ? null : current));
   }
 
   async function remove() {
