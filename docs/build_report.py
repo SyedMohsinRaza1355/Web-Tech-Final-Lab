@@ -63,7 +63,7 @@ B = lambda t: doc.add_paragraph(t, style="List Bullet")
 # ---- cover
 doc.add_heading("Khaata: Personal Expense Tracker", 0).alignment = WD_ALIGN_PARAGRAPH.CENTER
 P("Web Technologies Lab, Final Term Fall 2026").alignment = WD_ALIGN_PARAGRAPH.CENTER
-table([["Name", "Syed Mohsin Raza"], ["Roll No", "023"], ["Section", "________"],
+table([["Name", "Syed Mohsin Raza"], ["Roll No", "023"], ["Section", "1st Semester, Fall 2026"],
        ["Chosen option", "C: Personal Expense Tracker"],
        ["Tech stack", "React (Vite), Node.js + Express, Supabase (PostgreSQL), Vercel"]], [1.8, 4.5])
 for label, url in (("Live App URL: ", APP), ("Live API URL: ", API), ("GitHub repository: ", REPO)):
