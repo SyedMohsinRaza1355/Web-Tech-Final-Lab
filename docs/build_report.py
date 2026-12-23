@@ -123,7 +123,7 @@ for title, name, text, width in [
     ("Error state", "09-error", "If the API cannot be reached, a clear message and a Try again button appear (api.js, App.jsx).", 6.0),
     ("Responsive layout", "10-mobile", "The same page on a 375 px phone screen, with no sideways scrolling and the first entry on the first screen.", 1.8),
     ("Phone add sheet", "16-mobile-add", "On a phone, the Add entry button opens the form in a sheet (Modal.jsx).", 1.8),
-    ("Month view", "13-period", "PeriodBar switches between months and all time. Income and expense follow it; the balance stays all-time.", 6.0),
+    ("Month view", "13-period", "PeriodBar switches between months and all time. Income and expense follow it; the balance shows the total at the end of that month.", 6.0),
     ("Dark theme", "14-dark", "Light, dark or the device setting, remembered on the browser (theme.js).", 6.0),
     ("Export", "15-export", "All entries download as CSV or JSON from the foot of the list (ledger.js).", 6.0)]:
     H2(title); P(text); shot(name, title, width)

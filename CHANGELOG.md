@@ -13,7 +13,7 @@ No live entry was added, edited or deleted during this work.
 | KH-4 lost draft | Editing opens its own dialog; a half-typed entry is kept | Done | 5b5103b | Local test |
 | KH-5 faint focus and borders | SRS colours for focus ring and input borders | Done | f220d36 | Visual check, no automated contrast scan |
 | KH-6 phone layout | Add button opens a sheet; first entry is on the first screen | Done | 5b5103b | Local test at 320 and 375 px |
-| KH-7 all-time totals | Month view with previous, next and All time; balance stays all-time | Partly: calendar months, no allowance cycle | 5b5103b | Local test, unit test |
+| KH-7 all-time totals | Month view with previous, next and All time; balance carries forward to the end of the viewed month | Partly: calendar months, no allowance cycle | 5b5103b | Local test, unit test |
 | KH-9, TXN-5 filters | Title, category, type, date range and amount range, removable chips, kept on refresh | Partly: no account, tag or status yet | 5b5103b | Local test, unit test |
 | KH-10, UX-6 confirmation | "Saved" and "Changes saved" messages with Undo | Done | 5b5103b | Local test |
 | KH-11 lost focus | Focus returns to the button that opened a dialog | Done | 5b5103b | Local test |
