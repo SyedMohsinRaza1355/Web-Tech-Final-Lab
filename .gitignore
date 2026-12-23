@@ -1,0 +1,11 @@
+node_modules/
+venv/
+.env
+.env.*
+!.env.example
+dist/
+.vercel/
+*.log
+*.zip
+.DS_Store
+*Creds*
