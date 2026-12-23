@@ -5,7 +5,9 @@ import SummaryCards from './components/SummaryCards.jsx';
 import ExpenseList from './components/ExpenseList.jsx';
 import ExpenseForm from './components/ExpenseForm.jsx';
 import ConfirmDialog from './components/ConfirmDialog.jsx';
-import { byNewest } from './format.js';
+import FilterBar from './components/FilterBar.jsx';
+import { byNewest, formatMoney } from './format.js';
+import { summarize } from './summary.js';
 
 export default function App() {
   const [items, setItems] = useState([]);
@@ -13,6 +15,8 @@ export default function App() {
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
+  const [category, setCategory] = useState('All');
+  const [query, setQuery] = useState('');
 
   async function load() {
     setLoading(true);
@@ -48,6 +52,13 @@ export default function App() {
     setDeleting(null);
   }
 
+  const needle = query.trim().toLowerCase();
+  const filtering = category !== 'All' || needle !== '';
+  const visible = items.filter(
+    (i) => (category === 'All' || i.category === category) && i.title.toLowerCase().includes(needle),
+  );
+  const shown = summarize(visible);
+
   return (
     <div className="page">
       <Header />
@@ -64,12 +75,19 @@ export default function App() {
               <button className="button" onClick={load}>Try again</button>
             </div>
           ) : (
-            <ExpenseList
-              items={items}
-              emptyText="No entries yet. Add your first income or expense."
-              onEdit={setEditing}
-              onDelete={setDeleting}
-            />
+            <>
+              <FilterBar category={category} query={query} onCategory={setCategory} onQuery={setQuery} />
+              <p className="count" role="status">
+                {visible.length} of {items.length} entries
+                {filtering && `, income ${formatMoney(shown.income)}, expense ${formatMoney(shown.expense)}`}
+              </p>
+              <ExpenseList
+                items={visible}
+                emptyText={filtering ? 'Nothing matches this filter.' : 'No entries yet. Add your first income or expense.'}
+                onEdit={setEditing}
+                onDelete={setDeleting}
+              />
+            </>
           )}
         </section>
       </main>
