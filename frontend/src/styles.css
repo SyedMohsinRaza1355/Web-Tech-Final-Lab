@@ -94,6 +94,7 @@ input, select { font: inherit; color: inherit; width: 100%; min-width: 0; min-he
 .card-out { border-bottom: 6px solid var(--out); }
 .card-out .figure { color: var(--out); }
 .card-balance { grid-column: 1 / -1; padding: 24px; color: #fff; background: var(--note); outline: 1.5px solid rgb(255 255 255 / 0.35); outline-offset: -9px; border-radius: 8px; }
+.card-in .figure, .card-out .figure { font-size: clamp(1.15rem, 2.3vw, 1.9rem); }
 .card-balance .figure { font-size: clamp(2rem, 6vw, 3.25rem); color: var(--marigold); }
 .card-balance > :not(svg) { position: relative; }
 .guilloche { position: absolute; right: -50px; top: 50%; translate: 0 -50%; width: 260px; fill: none; stroke: #fff; stroke-width: 0.4; opacity: 0.22; }
